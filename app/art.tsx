@@ -1,4 +1,5 @@
 import { Heart, Sparkles } from 'lucide-react';
+import { useBirthdayMotion } from './birthday-motion';
 import { useEffect, useRef, type CSSProperties } from 'react';
 
 export function Petals() {
@@ -30,11 +31,12 @@ const heartDepths = [-22, 14, -9, 23, -15, 8, -28, 17];
 
 export function FloatingHearts() {
   const layer = useRef<HTMLDivElement>(null);
+  const {gentle}=useBirthdayMotion();
 
   useEffect(() => {
     const element = layer.current;
-    if (!element) return;
-    const desktopMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    if (!element||gentle) return;
+    const desktopMotion = window.matchMedia('(hover: hover) and (pointer: fine)');
     let frame = 0;
     let offsetX = 0;
     let offsetY = 0;
@@ -85,12 +87,14 @@ export function FloatingHearts() {
     }
 
     sync();
-    desktopMotion.addEventListener('change', sync);
+    if(desktopMotion.addEventListener) desktopMotion.addEventListener('change', sync);
+    else desktopMotion.addListener(sync);
     return () => {
       detach();
-      desktopMotion.removeEventListener('change', sync);
+      if(desktopMotion.removeEventListener) desktopMotion.removeEventListener('change', sync);
+      else desktopMotion.removeListener(sync);
     };
-  }, []);
+  }, [gentle]);
 
   return <div ref={layer} className="floaters" aria-hidden="true">
     {heartPositions.map((x, i) => {

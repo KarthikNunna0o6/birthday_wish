@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { Delete, Heart, KeyRound, Sparkle } from 'lucide-react';
 import { FloatingHearts, Petals } from './art';
 import confetti from 'canvas-confetti';
+import { useBirthdayMotion } from './birthday-motion';
 
 const wrong = ["Oops! That's not the key to my heart.","Wrong password, Miss Cutie!","Think again, birthday girl!","Nice try, beautiful!"];
 export default function LockScreen() {
@@ -14,6 +15,7 @@ export default function LockScreen() {
   const code=useRef('');
   const busy=useRef(false);
   const router=useRouter();
+  const {gentle}=useBirthdayMotion();
   const press=useCallback(async (key:string)=>{
     if(busy.current) return;
     if(key==='Backspace') code.current=code.current.slice(0,-1);
@@ -29,7 +31,7 @@ export default function LockScreen() {
       if(response.ok) {
         setUnlocked(true);
         setStatus('Access granted to my favourite person.');
-        confetti({particleCount:65,spread:80,origin:{y:.42},colors:['#e89ba7','#f8c8dc','#f4cf90'],disableForReducedMotion:true});
+        if(!gentle) confetti({particleCount:65,spread:80,origin:{y:.42},colors:['#e89ba7','#f8c8dc','#f4cf90']});
         setTimeout(()=>router.replace('/birthday'),850);
         return;
       }
@@ -41,7 +43,7 @@ export default function LockScreen() {
     code.current='';
     setPin('');
     setPending(false);
-  },[router]);
+  },[router,gentle]);
   useEffect(()=>{
     const handler=(event:KeyboardEvent)=>{
       if(event.altKey||event.ctrlKey||event.metaKey) return;

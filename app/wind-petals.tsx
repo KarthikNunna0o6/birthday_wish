@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useBirthdayMotion } from './birthday-motion';
 
 const directions = [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,1],[1,1],[-1,-1]];
 const tones = ['#eca0b8','#f6b9c9','#e690ae','#f4b3aa'];
@@ -13,12 +14,14 @@ const seed = (index:number, salt:number) => {
 
 export function WindPetals() {
   const layer = useRef<HTMLDivElement>(null);
+  const {gentle,ready}=useBirthdayMotion();
 
   useEffect(() => {
     const element = layer.current;
-    if (!element) return;
+    if (!element||!ready||gentle) return;
     const petals = Array.from(element.querySelectorAll<HTMLElement>('.wind-petal'));
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const supportsDepth = typeof CSS !== 'undefined' && CSS.supports('perspective','1px') && CSS.supports('transform-style','preserve-3d');
+    const lowCapacity = navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4;
     const compact = window.matchMedia('(max-width: 720px)');
     const flights = petals.map((_, index) => ({
       progress:seed(index,0),
@@ -43,7 +46,7 @@ export function WindPetals() {
       const seconds = last ? Math.min((now - last) / 1000, .05) : 0;
       last = now;
       elapsed += seconds;
-      const count = compact.matches ? 13 : petalCount;
+      const count = compact.matches ? (lowCapacity ? 10 : 13) : (lowCapacity ? 18 : petalCount);
       const shorterSide = Math.min(width,height);
       for (let i = 0; i < count; i++) {
         const flight = flights[i];
@@ -69,7 +72,8 @@ export function WindPetals() {
         const flutter = flight.phase + elapsed * flight.spin;
         const center = Math.max(0,1 - Math.abs(x / width - .5) * 2);
         const petal = petals[i];
-        petal.style.transform = `translate3d(${x}px,${y}px,${-85 + depth * 125}px) rotateX(${Math.sin(flutter) * 56}deg) rotateY(${Math.cos(flutter * .74) * 62}deg) rotateZ(${35 * Math.sin(phase) + flutter * 24}deg) scale(${.52 + depth * .56})`;
+        petal.style.transform = supportsDepth ? `translate3d(${x}px,${y}px,${-85 + depth * 125}px) rotateX(${Math.sin(flutter) * 56}deg) rotateY(${Math.cos(flutter * .74) * 62}deg) rotateZ(${35 * Math.sin(phase) + flutter * 24}deg) scale(${.52 + depth * .56})`
+          : `translate(${x}px,${y}px) rotate(${35 * Math.sin(phase) + flutter * 24}deg) scale(${.52 + depth * .56})`;
         petal.style.opacity = String(.64 + depth * .22 - center * .18);
       }
       frame = window.requestAnimationFrame(animate);
@@ -78,20 +82,18 @@ export function WindPetals() {
     function sync() {
       window.cancelAnimationFrame(frame);
       last = 0;
-      if (!reduced.matches && !document.hidden) frame = window.requestAnimationFrame(animate);
+      if (!document.hidden) frame = window.requestAnimationFrame(animate);
     }
 
     window.addEventListener('resize',resize,{passive:true});
-    reduced.addEventListener('change',sync);
     document.addEventListener('visibilitychange',sync);
     sync();
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener('resize',resize);
-      reduced.removeEventListener('change',sync);
       document.removeEventListener('visibilitychange',sync);
     };
-  }, []);
+  }, [gentle,ready]);
 
   return <div className="wind-petals" ref={layer} aria-hidden="true">
     <svg className="wind-petal-defs" width="0" height="0">

@@ -60,17 +60,13 @@ p{line-height:1.6}
   filter:drop-shadow(0 1px 1.5px #8c526527);
   animation:heart-drift var(--heart-duration) ease-in-out var(--heart-delay) infinite;
 }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media(hover:hover) and (pointer:fine){
   .floater{transition:transform 420ms ease-out}
 }
 @keyframes heart-drift{
   0%,100%{transform:translate3d(0,1px,var(--heart-depth)) rotateX(-5deg) rotateY(8deg) rotateZ(-3deg) scale(var(--heart-scale))}
   33%{transform:translate3d(var(--heart-drift),-9px,calc(var(--heart-depth) + 5px)) rotateX(11deg) rotateY(-14deg) rotateZ(5deg) scale(var(--heart-scale))}
   67%{transform:translate3d(calc(var(--heart-drift) * -.65),5px,calc(var(--heart-depth) - 5px)) rotateX(-10deg) rotateY(12deg) rotateZ(-5deg) scale(var(--heart-scale))}
-}
-@media(prefers-reduced-motion:reduce){
-  .floater,.floater svg{transform:none}
-  .floater svg{animation:none}
 }
 @keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
 
@@ -213,11 +209,6 @@ p{line-height:1.6}
 }
 .gift-next{animation:gift-next .3s ease-out calc(var(--gift-lid-time) + var(--gift-rise-time)) both}
 @keyframes gift-next{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
-@media(prefers-reduced-motion:reduce){
-  .gift-scene,.gift-lid,.gift-lid i,.gift-lid b,.gift-opening,.gift-heart{transition:none}
-  .gift-revealed .gift-card{animation:none;visibility:visible}
-  .gift-revealed .gift-shimmer svg,.gift-next{animation:none}
-}
 .note,.letter-paper{background:#fff8ee;border:1px solid #e4c6c1;box-shadow:0 9px 24px #63394d17;padding:18px 25px}
 .tap-note{color:#744459}
 .wish{background:#fbe9dd}
@@ -329,11 +320,6 @@ p{line-height:1.6}
   52%{transform:translate3d(calc(7px * var(--smoke-drift)),-22px,0) rotateZ(-13deg) scale(.78,.77);opacity:.33}
   100%{transform:translate3d(calc(11px * var(--smoke-drift)),-45px,0) rotateZ(9deg) scale(1.12,1.16);opacity:0}
 }
-@media(prefers-reduced-motion:reduce){
-  .candle-flame span,.candles-out .candle-flame,.candles-out .candle-smoke{animation:none}
-  .candles-out .candle-flame{opacity:0}
-  .candle::after,.top-tier::after{transition:none}
-}
 .story-shell.gallery{background:#f5e8db}
 .gallery .chapter-body > .gallery,.reasons .chapter-body > .reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:810px;margin:24px auto 0;gap:18px}
 .gallery button.polaroid:nth-child(3n+1){rotate:-2deg}
@@ -411,7 +397,6 @@ p{line-height:1.6}
   .music-controls{right:auto;left:50%;transform:translateX(-50%)}
   .sound-panel{right:50%;transform:translateX(50%)}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 .chapter-flowers{position:absolute;left:-68px;bottom:-25px;width:clamp(155px,19vw,290px);opacity:.35;z-index:-1;pointer-events:none;overflow:hidden;clip-path:inset(0 0 0 68px)}
 .lightbox img,.lightbox .photo-placeholder{animation:photo-in .22s ease-out}
 @keyframes photo-in{from{opacity:.55}}
@@ -424,4 +409,55 @@ p{line-height:1.6}
 .wind-petal{position:absolute;top:0;left:0;opacity:0;transform-origin:center;will-change:transform,opacity}
 .wind-petal svg{display:block;filter:drop-shadow(0 1px 1.5px #9b436339)}
 @media(max-width:720px){.wind-petal:nth-of-type(n+14){display:none}}
-@media(prefers-reduced-motion:reduce){.wind-petals{display:none}}
+
+
+.motion-preference{position:fixed;z-index:5;bottom:13px;left:clamp(12px,3vw,36px);display:flex;align-items:center;gap:5px;min-height:36px;padding:4px 8px;border:1px solid #a968805e;border-radius:999px;background:#fff8f0;color:#774052;font-size:.75rem}
+.motion-preference select{font:inherit;color:inherit;max-width:105px}
+.motion-preference select:focus-visible{outline:2px solid #9d4b6e;outline-offset:2px}
+@media(max-width:420px){.motion-preference span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+:where(html[data-birthday-motion=gentle]) :is(.floater svg,.lock-emblem,.balloons i,.sea,.catch-heart){animation:none}
+:where(html[data-birthday-motion=gentle]) .floater{transform:none}
+:where(html[data-birthday-motion=gentle]) :is(.gift-scene,.gift-lid,.gift-lid i,.gift-lid b,.gift-opening,.gift-heart,.reason-inner){transition:none}
+:where(html[data-birthday-motion=gentle]) .gift-revealed .gift-card{animation:photo-in .18s ease-out;visibility:visible}
+:where(html[data-birthday-motion=gentle]) :is(.gift-revealed .gift-shimmer svg,.gift-next,.candle-flame span,.candles-out .candle-flame,.candles-out .candle-smoke){animation:none}
+:where(html[data-birthday-motion=gentle]) .candles-out .candle-flame{opacity:0}
+:where(html[data-birthday-motion=gentle]) :is(.candle,.top-tier)::after{transition:none}
+:where(html[data-birthday-motion=gentle]) .letter-paper{animation:photo-in .18s ease-out}
+:where(html[data-birthday-motion=gentle]) .wind-petals{display:none}
+@media(prefers-reduced-motion:reduce){
+  :where(html:not([data-birthday-motion])) :is(.floater svg,.lock-emblem,.balloons i,.sea,.catch-heart,.candle-flame span){animation:none}
+}
+@supports not ((perspective: 1px) and (transform-style: preserve-3d)){
+  @keyframes heart-drift{
+    0%,100%{transform:translate(0,1px) rotate(-3deg) scale(var(--heart-scale))}
+    33%{transform:translate(var(--heart-drift),-9px) rotate(5deg) scale(var(--heart-scale))}
+    67%{transform:translate(0,5px) rotate(-5deg) scale(var(--heart-scale))}
+  }
+  .gift-box.opened .gift-lid{transform:translate(36px,-36px) rotate(18deg)}
+  @keyframes gift-card-rise{
+    0%{visibility:hidden;opacity:0;transform:translateY(75%) scale(.55)}
+    18%{visibility:visible;opacity:.9}
+    75%{visibility:visible;opacity:1;transform:translateY(-7px) scale(1.01)}
+    100%{visibility:visible;opacity:1;transform:translateY(0) scale(1)}
+  }
+  @keyframes candle-flicker{
+    0%,100%{transform:rotate(-5deg) scale(.94,1.02)}
+    35%{transform:rotate(5deg) scale(1.03,.94)}
+    65%{transform:rotate(-8deg) scale(.88,1.09)}
+  }
+  @keyframes candle-breath{
+    0%{opacity:1;transform:rotate(0)}
+    40%{opacity:.9;transform:rotate(32deg) scale(.8,1.05)}
+    100%{opacity:0;transform:rotate(48deg) scale(.35,.12)}
+  }
+  @keyframes candle-smoke-rise{
+    0%{opacity:0;transform:translateY(0) scale(.27,.16)}
+    22%{opacity:.58;transform:translate(3px,-8px) rotate(9deg) scale(.49,.42)}
+    100%{opacity:0;transform:translate(-8px,-45px) rotate(-10deg) scale(1.12,1.16)}
+  }
+  .envelope.opening::after{transform:scaleY(.12)}
+  .reason-inner,.flipped .reason-inner,.reason-back{transform:none}
+  .reason-front,.reason-back{transition:opacity .24s}
+  .reason-back,.flipped .reason-front{opacity:0}
+  .flipped .reason-back{opacity:1}
+}
