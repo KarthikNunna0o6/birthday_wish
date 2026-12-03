@@ -1,0 +1,42 @@
+import 'server-only';
+export const birthday = {
+  name:'Jyothika', nickname:'Jyo', birthDate:'2005-12-06', celebrationDate:'2026-12-06', age:21,
+  theme:{cream:'#FFF8F0',blush:'#F8C8DC',lavender:'#E8DDF8',rose:'#E89BA7',peach:'#FFDAC9',ink:'#59434A'},
+  chapters:['birthday','gift','wish','gallery','antharvedhi','smile-department','reasons','letter','promise','finale'],
+  titles:['Birthday','The gift','Make a wish','Gallery','Antharvedhi','Smile Department','Reasons','The letter','A promise','Finale'],
+  welcome:['Happiest Birthday, Jyo!','21 years of being absolutely adorable.', "BREAKING NEWS: The world’s cutest girl turns 21 today!"],
+  giftHeading:'A little gift for someone who means a lot.',
+  wishLead:'Close your eyes, birthday girl.',
+  games:{answers:['Very cute? That’s a very modest estimate.','Correct. The smile gave it away.','Guilty. Your sentence is unlimited birthday hugs.'],hearts:'Congratulations! You’ve officially stolen my heart. Again.'},
+  gift:'If I could gift you one thing, it would be the ability to see yourself through my eyes. Then you’d know just how special you are.',
+  wish:['I hope every little wish of yours comes true, especially the ones you never tell anyone.','And save me a piece of cake, okay?'],
+  captions:['My favourite smile.','How can someone be this cute?','Proof that happiness has a face.','The reason behind my random smiles.','your eyes makes my heart fallen','My favourite person, always.'],
+  memory:{place:'Antharvedhi',heading:'Some places become memories.', paragraphs:[
+    'Some places are beautiful because of the view. Some become beautiful because of the person beside us.',
+    'Antharvedhi will always be special to me. Not just because of the place, but because of the unforgettable memory we made there.',
+    'If I could revisit one little moment, this would be one of them.',
+  ]},
+  reasons:[
+    'Your smile makes ordinary days feel special.',
+    'You make my heart happy without even trying.',
+    'Even your little dramas are adorable.',
+    'Talking to you is one of my favourite things.',
+    'You make simple moments unforgettable.',
+    'Because being you is more than enough.',
+  ],
+  letter:[
+    'Dear Jyo,',
+    'Happy Birthday, beautiful!',
+    'I hope today gives you a thousand reasons to smile and countless little moments of happiness.',
+    'You are someone who makes ordinary moments feel extraordinary. Your smile, your little dramas and all those cute things about you make you incredibly special to me.',
+    'I may not always find the perfect words to express everything, but I hope this little surprise tells you how much you mean to me.',
+    'May your 21st year bring you happiness, peace, success, love and everything your heart wishes for.',
+    'Keep smiling, keep being your adorable self, and never forget how special you are.',
+    'Happy Birthday, my favourite person.',
+    'With lots of love,\nSomeone who loves seeing you smile.',
+  ],
+  promise:['I can’t promise that every day will be perfect.','But I hope I can always give you a reason to smile.'],
+  finale:['Happy 21st Birthday, Jyo!','Out of all the people in this world, I’m so glad I met you.','Keep smiling, birthday girl. It looks beautiful on you.','Dear Jyo, With Love. Always.'],
+  music:{name:'Soft birthday music',volume:.28},
+};
+export type Birthday = typeof birthday;
